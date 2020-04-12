@@ -123,3 +123,183 @@
 25. Menambahkan fungsi konfirmasi() pada **dialog-konfirmasi.component.ts** untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
 
 ![31](https://user-images.githubusercontent.com/62318609/78894292-ff972500-7a96-11ea-8276-6425397bb26a.JPG)
+
+### Membuat API menggunakan Codeigniter
+
+**Instalasi Codeigniter**
+
+26. Mengunduh file dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstrak file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+
+![32](https://user-images.githubusercontent.com/62318609/78894295-002fbb80-7a97-11ea-99ba-6ea2a800db4e.JPG)
+
+### Mengatur Koneksi HTTP Angular
+
+27. Menambahkan modul HTTP pada file **app.module.ts**
+
+![33](https://user-images.githubusercontent.com/62318609/78894298-0160e880-7a97-11ea-9b46-4e5000895b6a.JPG)
+
+28. Membuat api.service.ts dengan perintah ** ng g service api** . Perintah **ng g service api** akan menciptakan dua file yaitu **api.service.spec.ts** dan **api.service.ts**. 
+
+![34](https://user-images.githubusercontent.com/62318609/78894300-01f97f00-7a97-11ea-9459-05d71a0947f8.JPG)
+
+29. Menuliskan kode pada file **api.service.ts**
+
+![35](https://user-images.githubusercontent.com/62318609/78894303-02921580-7a97-11ea-839e-af430990f380.JPG)
+
+Dan menambahkan juga fungsi pada **api.service.ts**
+
+![36](https://user-images.githubusercontent.com/62318609/78894306-032aac00-7a97-11ea-93b3-48b447ff6f3e.JPG)
+
+30. Menambahkan kode pada file **app.component.ts** untuk memanggil data pada server.
+
+![37](https://user-images.githubusercontent.com/62318609/78894307-045bd900-7a97-11ea-8462-4fe2742e469f.JPG)
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file **app.component.ts**. Kode **this.getData() **akan dieksekusi ketika halaman tersebut ditampilkan. Kode **this.getData()** akan mengeksekusi fungsi **getData()**. Fungsi tersebut memanggil **this.api** yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi** status()** yang memanggil data dari server **http://localhost/rest-api/index.php/api/status**. Buka browser dan fokus pada bagian Network, gambar dibawah menunukkan bahwa permintaan data dari aplikasi Angular sudah berjalan dengan baik dan memperoleh response dari server sesuai dengan yang diharapkan.
+
+![38](https://user-images.githubusercontent.com/62318609/78894309-04f46f80-7a97-11ea-8ade-39f92bb61844.JPG)
+
+### Menampilkan Data Server
+
+**Menyediakan Data pada API**
+
+31. Membuat database dengan membuka aplikasi **Phpmyadmin** melalui browser dengan alamat **localhost/phpmyadmin**. Buat database baru dengan nama **buku_alamat**.
+
+![39](https://user-images.githubusercontent.com/62318609/78894311-058d0600-7a97-11ea-893b-98dcb25dfe7e.JPG)
+
+Kemudian buat data sample seperti pada gambar.
+
+![40](https://user-images.githubusercontent.com/62318609/78894314-06259c80-7a97-11ea-98d1-6e3a93cd433b.JPG)
+
+32. Kemudian, menyediakan data pada API Codeigniter agar API yang dibuat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah buat.
+
+![41](https://user-images.githubusercontent.com/62318609/78894319-07ef6000-7a97-11ea-8053-658b8cb0df6b.JPG)
+
+33. Kemudian buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+
+![42](https://user-images.githubusercontent.com/62318609/78894320-0887f680-7a97-11ea-96e2-043329f138a5.JPG)
+
+### Menampilkan Data pada Aplikasi Angular
+
+34. Meng-update pada file **api.service.ts** seperti pada gambar.
+
+![43](https://user-images.githubusercontent.com/62318609/78894321-09208d00-7a97-11ea-8006-d1ebb165def4.JPG)
+
+35. Meng-update pada file** app.component.ts**
+
+![44](https://user-images.githubusercontent.com/62318609/78894323-09b92380-7a97-11ea-8aa8-19b85ebd4ce7.JPG)
+
+36. Kemudian jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+
+![45](https://user-images.githubusercontent.com/62318609/78894325-0a51ba00-7a97-11ea-83cc-a4b84e57138d.JPG)
+
+37. Meng- update pada file **app.component.html** 
+
+![46](https://user-images.githubusercontent.com/62318609/78894326-0aea5080-7a97-11ea-9dd4-5830463012ad.JPG)
+
+### Menambahkan Data Baru
+
+38. Membuka file **api.service.ts** dan sesuaikan kode seperti gambar dibawah.  Fungsi **simpan(data)** akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
+
+![47](https://user-images.githubusercontent.com/62318609/78894327-0b82e700-7a97-11ea-8af5-426e2cdfefe5.JPG)
+
+39. Membuka file **tambah-alamat.component.ts** dan sesuaikan kode seperti gambar dibawah.
+
+![48](https://user-images.githubusercontent.com/62318609/78894328-0c1b7d80-7a97-11ea-8710-87bbd74cb0da.JPG)
+
+40. Membuka file **tambah-alamat.component.html** dan sesuaikan kode seperti gambar dibawah.
+
+![49](https://user-images.githubusercontent.com/62318609/78894329-0cb41400-7a97-11ea-80bc-9302d716cf99.JPG)
+
+41. Menambahkan modul Form pada **app.module.ts**.
+
+![50](https://user-images.githubusercontent.com/62318609/78894333-0de54100-7a97-11ea-9279-fec07dc7cf93.JPG)
+
+### Membuat List Daftar Alamat Otomatis Diperbarui
+42. Menambahkan kode seperti gambar dibawah untuk menampilkan dialog penambahan data dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true);. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat.
+
+![51](https://user-images.githubusercontent.com/62318609/78894334-0de54100-7a97-11ea-8c8e-84166e8357e0.JPG)
+
+### Menampilkan Data
+
+43. Menambahkan kode untuk menyesuaiakan trigger pada tombol yang membuka dialog detail data pada file **app.component.html**
+
+![52](https://user-images.githubusercontent.com/62318609/78894336-0e7dd780-7a97-11ea-915e-4cf5a660c0f6.JPG)
+
+44. Membuka file **app.component.ts** dan menambahkan kode seperti pada gambar.
+
+![53](https://user-images.githubusercontent.com/62318609/78894337-0f166e00-7a97-11ea-80ed-8211754b12c0.JPG)
+
+45. Membuka file **detail-alamat.component.ts** dan menambahkan kode seperti pada gambar.
+
+![54](https://user-images.githubusercontent.com/62318609/78894339-0faf0480-7a97-11ea-90d5-fbe47f215c2a.JPG)
+
+46. Membuka file **detail-alamat.component.html** dan menambahkan kode seperti pada gambar. {{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+![55](https://user-images.githubusercontent.com/62318609/78894340-10479b00-7a97-11ea-80da-25311c37f985.JPG)
+
+### Memperbarui Data
+
+47. Membuka file **app.component.html** dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, kemudian dilengkapi dengan parameter item (editAlamat(item)).
+
+![56](https://user-images.githubusercontent.com/62318609/78894341-10e03180-7a97-11ea-8a44-abfe04aa4202.JPG)
+
+48. Menyesuaikan kode pada **app.component.ts** seperti pada gambar. Parameter data akan dikirimkan ke dialog sebagai data masukan yang ditampilkan pada formulir.
+
+![57](https://user-images.githubusercontent.com/62318609/78894343-1178c800-7a97-11ea-8914-f64929db138e.JPG)
+
+49. Menyesuaikan file **tambah-alamat.component.ts** seperti pada gambar.
+
+![58](https://user-images.githubusercontent.com/62318609/78894346-12115e80-7a97-11ea-8e3f-7af3e1aaa84d.JPG)
+
+50. Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Maka perlu melakukan modifikasi juga terhadap file **app.component.ts** untuk fungsi **buatAlamat()** agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada.
+
+![59](https://user-images.githubusercontent.com/62318609/78894348-13428b80-7a97-11ea-8e51-75b5754f779f.JPG)
+
+### Menghapus Data
+
+51. Untuk menghapus data dengan memodifikasi kode pada file **app.component.ts** seperti pada gambar. Kemudian pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data pada file **app.component.html**.
+
+![60](https://user-images.githubusercontent.com/62318609/78894349-13428b80-7a97-11ea-8b85-e5872e813254.JPG)
+
+![61](https://user-images.githubusercontent.com/62318609/78894209-e7270a80-7a96-11ea-9294-805f5694bfb4.JPG)
+
+### Mendistribusikan Aplikasi ke Website
+
+52. Mendistribusikan aplikasi Angular agar dapat dijalankan pada browser dengan menggunakan perintah **ng build --base-href ./** . Perintah tersebut akan menciptakan folder **dist** pada proyek Angular.
+
+![62](https://user-images.githubusercontent.com/62318609/78894214-e9896480-7a96-11ea-9355-d78b9111e115.JPG)
+
+![64](https://user-images.githubusercontent.com/62318609/79069271-2358a600-7cf7-11ea-8c11-7490fff2eae4.JPG)
+
+### Hasil
+
+**Tambah alamat baru**
+
+![65](https://user-images.githubusercontent.com/62318609/79069379-e80aa700-7cf7-11ea-80e8-228224c1217e.JPG)
+
+![66](https://user-images.githubusercontent.com/62318609/79069371-e3de8980-7cf7-11ea-9f53-bdc65c3272a1.JPG)
+
+**Detail**
+
+![67](https://user-images.githubusercontent.com/62318609/79069374-e50fb680-7cf7-11ea-95a6-ff74d90f6faf.JPG)
+
+**Edit**
+
+![68](https://user-images.githubusercontent.com/62318609/79069375-e5a84d00-7cf7-11ea-9264-69fa03512c77.JPG)
+
+![69](https://user-images.githubusercontent.com/62318609/79069376-e640e380-7cf7-11ea-9a7d-7c48318f4d85.JPG)
+
+**Hapus**
+
+![70](https://user-images.githubusercontent.com/62318609/79069377-e6d97a00-7cf7-11ea-99eb-6b40c1600775.JPG)
+
+![71](https://user-images.githubusercontent.com/62318609/79069378-e7721080-7cf7-11ea-9428-ea2427b2792f.JPG)
+
+### Membuat Repositori baru
+
+![63](https://user-images.githubusercontent.com/62318609/78894217-ea21fb00-7a96-11ea-9c94-60f78e463189.JPG)
+
+
+
+
+
